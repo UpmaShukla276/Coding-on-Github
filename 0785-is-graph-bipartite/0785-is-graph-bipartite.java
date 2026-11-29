@@ -4,52 +4,34 @@ class Solution {
 
         int n = graph.length;
 
-        // -1 means not visited
-        // 0 and 1 represent two different colors
         int[] color = new int[n];
 
-        Arrays.fill(color, -1);
-
-        // Check every node because graph can be disconnected
-        for (int i = 0; i < n; i++) {
-
-            // If already colored, skip it
-            if (color[i] != -1) {
+        Arrays.fill(color,-1);
+        for(int i= 0; i<n; i++){
+            if(color[i] != -1){
                 continue;
             }
-
             Queue<Integer> q = new LinkedList<>();
-
-            // Give starting node color 0
             color[i] = 0;
-
             q.add(i);
 
-            while (!q.isEmpty()) {
-
+            while(!q.isEmpty()){
                 int node = q.poll();
+                for(int neighbour: graph[node]){
+                    if(color[neighbour] == -1){
+                        color[neighbour] = 1 - color[node];
 
-                // Visit all neighbors
-                for (int neighbor : graph[node]) {
-
-                    // If neighbor is not colored
-                    if (color[neighbor] == -1) {
-
-                        // Give opposite color
-                        color[neighbor] = 1 - color[node];
-
-                        q.add(neighbor);
+                        q.add(neighbour);
                     }
 
-                    // If both have same color
-                    else if (color[neighbor] == color[node]) {
+                    
+                    else if (color[neighbour] == color[node]) {
 
                         return false;
                     }
                 }
             }
         }
-
         return true;
     }
 }
