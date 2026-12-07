@@ -1,73 +1,44 @@
+
 class Solution {
     public int myAtoi(String s) {
 
-        int i = 0;              // Current position in the string
-        int n = s.length();     // Length of the string
+        int i = 0;
+        int n = s.length();
 
-        // ------------------------------------------------
-        // STEP 1: Remove leading spaces
-        // ------------------------------------------------
-        while (i < n && s.charAt(i) == ' ') {
+        while(i < n && s.charAt(i) == ' '){
             i++;
         }
 
-        // ------------------------------------------------
-        // STEP 2: Check whether the number is +ve or -ve
-        // ------------------------------------------------
-        int sign = 1;           // By default, number is positive
+        int sign = 1;
 
-        if (i < n && s.charAt(i) == '-') {
-            sign = -1;          // Number is negative
-            i++;                 // Move to the next character
+        if(i < n && s.charAt(i) == '-'){
+            sign = -1;
+            i++;
         }
-        else if (i < n && s.charAt(i) == '+') {
-            sign = 1;           // Number is positive
-            i++;                 // Move to the next character
+        else if(i < n && s.charAt(i) == '+'){
+            sign = 1;
+            i++;
         }
 
-        // ------------------------------------------------
-        // STEP 3: Build the number digit by digit
-        // ------------------------------------------------
-        int num = 0;
+        long num = 0;
 
-        while (i < n && Character.isDigit(s.charAt(i))) {
+        while(i < n && s.charAt(i) >= '0' && s.charAt(i) <= '9'){
 
-            // Convert character into an integer
-            // Example: '5' - '0' = 5
             int digit = s.charAt(i) - '0';
 
-            // ------------------------------------------------
-            // STEP 4: Check for integer overflow
-            // ------------------------------------------------
-            if (num > Integer.MAX_VALUE / 10 ||
-                (num == Integer.MAX_VALUE / 10 && digit > 7)) {
-
-                // If positive, return maximum int value
-                if (sign == 1) {
-                    return Integer.MAX_VALUE;
-                }
-
-                // If negative, return minimum int value
-                else {
-                    return Integer.MIN_VALUE;
-                }
-            }
-
-            // Add the new digit to our number
-            //
-            // Example:
-            // num = 41
-            // digit = 9
-            //
-            // num = 41 * 10 + 9
-            //     = 419
             num = num * 10 + digit;
 
-            // Move to the next character
+            if(num * sign > Integer.MAX_VALUE){
+                return Integer.MAX_VALUE;
+            }
+
+            if(num * sign < Integer.MIN_VALUE){
+                return Integer.MIN_VALUE;
+            }
+
             i++;
         }
 
-         // ------------------------------------------------
-        return num * sign;
+        return (int)(num * sign);
     }
 }
