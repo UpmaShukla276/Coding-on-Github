@@ -1,3 +1,4 @@
+// code
 class Trie {
     TrieNode root;
 
